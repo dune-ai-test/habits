@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritual library — Ritual</title>
+<meta name="description" content="A shelf of small, repeatable rituals to borrow and shape into your own.">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F4ED'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/library.css">
+</head>
+<body data-page="library">
+<a class="skip-link" href="#main">Skip to library</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page shell">
+  <header class="masthead">
+    <a class="wordmark" href="index.html">Ritual<span class="wordmark__dot" aria-hidden="true">.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Today</a>
+      <a href="habits.html">Habits</a>
+      <a href="insights.html">Insights</a>
+      <a href="journal.html">Journal</a>
+      <a href="review.html">Review</a>
+    </nav>
+    <p class="masthead__meta" id="clock">—</p>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <div class="page-head__main">
+        <p class="kicker">A starting shelf · <span id="libraryKicker">—</span></p>
+        <h1 class="page-title">Ritual library</h1>
+        <p class="page-sub">Not a prescription. A shelf of small, repeatable things. Borrow one, then make it yours.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn" href="habits.html">Your habits</a>
+      </div>
+    </header>
+
+    <section class="section-block" aria-labelledby="browseTitle">
+      <div class="section-head">
+        <h2 id="browseTitle">Browse</h2>
+        <p id="libraryCount">—</p>
+      </div>
+
+      <div class="library-filter" id="libraryFilter" role="group" aria-label="Filter the library"></div>
+      <div class="library-grid" id="libraryGrid"></div>
+      <p class="library-empty" id="libraryEmpty" hidden>Nothing in this part of the shelf yet.</p>
+    </section>
+
+    <p class="library-note">Want something that is not here? <a class="quiet-link" href="habits.html">Shape your own ritual <span aria-hidden="true">→</span></a></p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__note">A quiet record, kept in this browser. <button class="inline-link" type="button" data-open-settings>Settings</button></p>
+    <div class="footer__actions">
+      <a class="footer__link" href="habits.html">Back to habits →</a>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/library.js"></script>
+</body>
+</html>

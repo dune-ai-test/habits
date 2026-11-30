@@ -1,0 +1,108 @@
+name: Build debug APK and publish pre-release
+
+on:
+  push:
+    branches:
+      - deepseekv4.1-flash-qoder
+    paths:
+      - "android/**"
+      - ".github/workflows/android-debug-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-debug-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "tools platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          build-root-directory: android
+
+      - name: Resolve app version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version="$(sed -n 's/.*versionName *= *"\([^"]*\)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          app_name="$(sed -n 's/.*<string name="app_name">\([^<]*\)<\/string>.*/\1/p' app/src/main/res/values/strings.xml | head -n 1)"
+
+          if [ -z "$version" ] || [ -z "$app_name" ]; then
+            echo "::error::Could not read versionName or app_name."
+            exit 1
+          fi
+
+          slug="$(printf '%s' "$app_name" | tr '[:upper:]' '[:lower:]' | tr -cs '[:alnum:]' '-' | sed 's/^-//; s/-$//')"
+
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+          echo "asset=${slug}_debug-${version}.apk" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}-debug.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Stage release APK
+        id: apk
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          source_apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$source_apk"
+
+          target_apk="${RUNNER_TEMP}/${{ steps.version.outputs.asset }}"
+          cp "$source_apk" "$target_apk"
+
+          echo "path=$target_apk" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub pre-release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.version.outputs.tag }}
+          ASSET_PATH: ${{ steps.apk.outputs.path }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          set -euo pipefail
+
+          gh release create "$TAG" "$ASSET_PATH" \
+            --target "$GITHUB_SHA" \
+            --title "Ritual debug ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Debug APK for Ritual ${VERSION}.
+
+          Branch: ${GITHUB_REF_NAME}
+          Commit: ${GITHUB_SHA}
+          Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          Application ID: com.ritual.habits" \
+            --prerelease

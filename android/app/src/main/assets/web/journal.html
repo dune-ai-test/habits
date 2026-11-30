@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="ios-app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journal — Ritual</title>
+<meta name="description" content="A line a day: daily notes, moods, and small observations on each ritual.">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F4ED'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/journal.css">
+<link rel="stylesheet" href="assets/ios.css">
+</head>
+<body data-page="journal">
+<a class="skip-link" href="#main">Skip to journal</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page shell">
+  <header class="masthead">
+    <a class="wordmark" href="index.html">Ritual<span class="wordmark__dot" aria-hidden="true">.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Today</a>
+      <a href="habits.html">Habits</a>
+      <a href="insights.html">Insights</a>
+      <a href="journal.html" aria-current="page">Journal</a>
+      <a href="review.html">Review</a>
+    </nav>
+    <p class="masthead__meta" id="clock">—</p>
+  </header>
+
+  <main class="page-main" id="main">
+    <header class="page-head">
+      <div class="page-head__main">
+        <p class="kicker">A line a day</p>
+        <h1 class="page-title">Journal</h1>
+        <p class="page-sub">Notes on the days, and the small rituals inside them. Kept here, for you.</p>
+      </div>
+      <div class="page-head__actions journal-date-nav" aria-label="Journal date">
+        <button class="nav-arrow" type="button" id="prevDate" aria-label="Previous day">‹</button>
+        <p class="journal-date" id="journalDate" aria-live="polite">
+          <small id="journalDateKind">Selected day</small>
+          <span id="journalDateText">—</span>
+        </p>
+        <button class="nav-arrow" type="button" id="nextDate" aria-label="Next day">›</button>
+        <button class="btn btn--sm journal-jump" type="button" id="todayJump">Today</button>
+      </div>
+    </header>
+
+    <div class="journal-grid">
+      <section class="journal-sheet" aria-label="Journal entry">
+        <div class="sheet-block">
+          <p class="label" id="moodLabel">How did the day feel?</p>
+          <div class="mood-set" id="moodSet" role="group" aria-labelledby="moodLabel"></div>
+        </div>
+
+        <div class="sheet-block">
+          <label class="label" for="journalNote">A few lines about the day</label>
+          <textarea class="journal-note" id="journalNote" rows="5" maxlength="4000" placeholder="What was today like?"></textarea>
+          <p class="saved-note" id="journalSaved" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <aside class="journal-side" aria-label="Ritual notes and recent pages">
+        <section class="section-block" aria-labelledby="ritualNotesTitle">
+          <div class="section-head">
+            <h2 id="ritualNotesTitle">Ritual notes</h2>
+            <p id="ritualNotesMeta">—</p>
+          </div>
+          <div class="ritual-notes" id="ritualNotes"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="recentTitle">
+          <div class="section-head">
+            <h2 id="recentTitle">Recent pages</h2>
+            <p>Last 30 days</p>
+          </div>
+          <div class="recent-list" id="recentEntries"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__note">A quiet record, kept in this browser. <button class="inline-link" type="button" data-open-settings>Settings</button></p>
+    <div class="footer__actions">
+      <a class="footer__link" href="insights.html">See the patterns →</a>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/journal.js"></script>
+<script src="assets/ios.js"></script>
+</body>
+</html>

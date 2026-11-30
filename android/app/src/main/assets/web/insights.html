@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="ios-app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Insights — Ritual</title>
+<meta name="description" content="The long view of your habits: heatmaps, weekly rhythm, and per-ritual rates.">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F4ED'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/ios.css">
+</head>
+<body data-page="insights">
+<a class="skip-link" href="#main">Skip to insights</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page shell">
+  <header class="masthead">
+    <a class="wordmark" href="index.html">Ritual<span class="wordmark__dot" aria-hidden="true">.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Today</a>
+      <a href="habits.html">Habits</a>
+      <a href="insights.html" aria-current="page">Insights</a>
+      <a href="journal.html">Journal</a>
+      <a href="review.html">Review</a>
+    </nav>
+    <p class="masthead__meta" id="clock">—</p>
+  </header>
+
+  <main class="page-main insights-main" id="main">
+    <header class="page-head">
+      <div class="page-head__main">
+        <p class="kicker">The long view</p>
+        <h1 class="page-title">Insights</h1>
+        <p class="page-sub">No scores to chase. Just the shape your consistency makes over time — and the days that fell outside it.</p>
+      </div>
+      <div class="page-head__actions">
+        <a class="btn" href="habits.html">Manage habits</a>
+      </div>
+    </header>
+
+    <div class="insights-empty" id="insightsEmpty" hidden>
+      <p>There is no pattern yet. Add a ritual and a few days of keeping it, and the page will fill in.</p>
+      <div class="empty-state__actions">
+        <a class="btn btn--ink" href="habits.html">Add your first habit</a>
+      </div>
+    </div>
+
+    <div id="insightsContent">
+      <dl class="stat-band">
+        <div class="stat">
+          <dt>Today</dt>
+          <dd><span id="statToday">—</span></dd>
+          <p class="stat__note" id="statTodayNote">Scheduled rituals</p>
+        </div>
+        <div class="stat">
+          <dt>Current best</dt>
+          <dd><span id="statBest">—</span><span class="stat__unit">days</span></dd>
+          <p class="stat__note">Longest active streak</p>
+        </div>
+        <div class="stat">
+          <dt>Thirty days</dt>
+          <dd><span id="statRate">—</span></dd>
+          <p class="stat__note">Scheduled days kept</p>
+        </div>
+        <div class="stat">
+          <dt>All check-ins</dt>
+          <dd><span id="statCheckins">—</span></dd>
+          <p class="stat__note">Archived included</p>
+        </div>
+      </dl>
+
+      <div class="insights-grid">
+        <section class="section-block" aria-labelledby="heatTitle">
+          <div class="section-head">
+            <h2 id="heatTitle">Twelve weeks</h2>
+            <p id="heatSummary">—</p>
+          </div>
+          <div id="insightsHeatmap"></div>
+          <div class="heat-legend" aria-hidden="true">
+            Less
+            <i data-level="0"></i>
+            <i data-level="1"></i>
+            <i data-level="2"></i>
+            <i data-level="3"></i>
+            <i data-level="4"></i>
+            More
+            <i class="is-off"></i> off schedule
+          </div>
+          <p class="heat-caption" id="heatCaption">—</p>
+        </section>
+
+        <div class="insights-side">
+          <section class="section-block" aria-labelledby="weekTitle">
+            <div class="section-head">
+              <h2 id="weekTitle">This week</h2>
+              <p id="weekSummary">—</p>
+            </div>
+            <div class="week-chart" id="weekChart"></div>
+          </section>
+
+          <section class="section-block" aria-labelledby="perfectTitle">
+            <div class="section-head">
+              <h2 id="perfectTitle">Perfect days</h2>
+              <p>Last thirty</p>
+            </div>
+            <p class="insight-big"><span id="perfectDays">—</span><span class="stat__unit">days</span></p>
+            <p class="heat-caption">Days where every scheduled ritual was kept. Blank days do not count against you.</p>
+          </section>
+        </div>
+      </div>
+
+      <section class="section-block" aria-labelledby="byRitualTitle">
+        <div class="section-head">
+          <h2 id="byRitualTitle">By ritual</h2>
+          <p>Last thirty days</p>
+        </div>
+        <ol class="rate-list" id="rateList"></ol>
+      </section>
+
+      <p class="settings-note">Rates and streaks count only scheduled days after a ritual was created. Archiving freezes its record.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__note">A quiet record, kept in this browser. <button class="inline-link" type="button" data-open-settings>Settings</button></p>
+    <div class="footer__actions">
+      <a class="footer__link" href="journal.html">Read the journal →</a>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/insights.js"></script>
+<script src="assets/ios.js"></script>
+</body>
+</html>

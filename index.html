@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ritual — a daily practice</title>
+<meta name="description" content="A quiet, local-first habit tracker with rituals, journal notes, and a long view of your consistency.">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F4ED'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/today.css">
+</head>
+<body data-page="today">
+<a class="skip-link" href="#board">Skip to rituals</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page shell">
+  <header class="masthead">
+    <a class="wordmark" href="index.html">Ritual<span class="wordmark__dot" aria-hidden="true">.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Today</a>
+      <a href="habits.html">Habits</a>
+      <a href="insights.html">Insights</a>
+      <a href="journal.html">Journal</a>
+      <a href="review.html">Review</a>
+    </nav>
+    <p class="masthead__meta" id="clock">—</p>
+  </header>
+
+  <main class="main">
+    <section class="preamble" aria-labelledby="dateTitle">
+      <div class="preamble__head">
+        <p class="kicker">A daily practice · day <span id="dayNum">—</span> · <span id="yearNum">—</span></p>
+        <h1 class="date" id="dateTitle">
+          <span class="date__weekday" id="weekday">—</span>
+          <span class="date__ordinal" id="ordinal">—</span>
+          <span class="date__month" id="month">—</span>
+        </h1>
+      </div>
+
+      <div class="intention">
+        <p class="label" id="intentionLabel">Today’s intention</p>
+        <div class="intention__text"
+             id="intention"
+             contenteditable="true"
+             role="textbox"
+             aria-labelledby="intentionLabel"
+             aria-multiline="false"
+             data-placeholder="One small intention…"
+             spellcheck="false"></div>
+      </div>
+
+      <div class="today">
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120" focusable="false">
+            <circle class="ring__track" cx="60" cy="60" r="54"></circle>
+            <circle class="ring__value" id="ringValue" cx="60" cy="60" r="54"></circle>
+          </svg>
+          <div class="ring__center">
+            <span class="ring__num" id="ringNum">—</span>
+            <span class="ring__pct" id="ringPct"></span>
+          </div>
+        </div>
+        <div class="today__meta">
+          <p class="label">Today’s completion</p>
+          <p class="today__count">
+            <span id="doneCount">0</span>
+            <span class="today__sep" aria-hidden="true">/</span>
+            <span id="totalCount">0</span>
+            <span class="today__done">done</span>
+          </p>
+          <p class="today__note" id="todayNote" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="preamble__link">
+        <a class="quiet-link" href="journal.html">Open today’s journal <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+
+    <section class="board" id="board" tabindex="-1" aria-labelledby="boardTitle">
+      <div class="list-head" id="listHead">
+        <h2 class="list-head__title" id="boardTitle">Today’s rituals <span class="list-head__count" id="habitCount">—</span></h2>
+        <span class="label list-head__streak">Streak</span>
+        <span class="label list-head__week">Last 7 days</span>
+      </div>
+
+      <div id="habitGroups"></div>
+
+      <form class="add" id="addForm" autocomplete="off" novalidate>
+        <label class="sr-only" for="addInput">New ritual name</label>
+        <button class="add__btn" type="submit" aria-label="Add ritual">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M7 1.5v11M1.5 7h11"/>
+          </svg>
+        </button>
+        <input class="add__input" id="addInput" type="text" maxlength="64" placeholder="Add a daily ritual…">
+        <span class="add__hint" aria-hidden="true">N</span>
+      </form>
+
+      <p class="board__tip" id="boardTip">Click a square to amend the day. The arrow opens the ritual.</p>
+
+      <dl class="figures">
+        <div class="figure">
+          <dt>Best streak</dt>
+          <dd id="bestStreak">—</dd>
+        </div>
+        <div class="figure">
+          <dt>Seven-day rate</dt>
+          <dd id="weekPct">—</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__note">A quiet record, kept in this browser. <button class="inline-link" type="button" data-open-settings>Settings</button></p>
+    <div class="footer__actions">
+      <span class="footer__keys">N — new · 1–9 — tick</span>
+      <button class="text-btn" type="button" id="resetDay">Reset today</button>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/today.js"></script>
+</body>
+</html>

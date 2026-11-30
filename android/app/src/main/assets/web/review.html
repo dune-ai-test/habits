@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="ios-app">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review — Ritual</title>
+<meta name="description" content="A weekly review for your rituals: the week at a glance, a short reflection, and one change to carry forward.">
+<meta name="theme-color" content="#F7F4ED">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F4ED'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/review.css">
+<link rel="stylesheet" href="assets/ios.css">
+</head>
+<body data-page="review">
+<a class="skip-link" href="#main">Skip to weekly review</a>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="page shell">
+  <header class="masthead">
+    <a class="wordmark" href="index.html">Ritual<span class="wordmark__dot" aria-hidden="true">.</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Today</a>
+      <a href="habits.html">Habits</a>
+      <a href="insights.html">Insights</a>
+      <a href="journal.html">Journal</a>
+      <a href="review.html" aria-current="page">Review</a>
+    </nav>
+    <p class="masthead__meta" id="clock">—</p>
+  </header>
+
+  <main class="page-main review-main" id="main">
+    <header class="page-head">
+      <div class="page-head__main">
+        <p class="kicker">Looking back · <span id="reviewWeekNum">Week —</span></p>
+        <h1 class="page-title">Review</h1>
+        <p class="page-sub">One page for the week behind you: what held, what slipped, and the one change worth carrying forward.</p>
+      </div>
+      <div class="page-head__actions review-week-nav" aria-label="Review week">
+        <button class="nav-arrow" type="button" id="prevWeek" aria-label="Previous week">‹</button>
+        <p class="review-week" id="reviewWeek" aria-live="polite">
+          <small id="reviewWeekKind">This week</small>
+          <span id="reviewWeekRange">—</span>
+        </p>
+        <button class="nav-arrow" type="button" id="nextWeek" aria-label="Next week">›</button>
+        <button class="btn btn--sm review-jump" type="button" id="currentWeek" hidden>This week</button>
+      </div>
+    </header>
+
+    <section class="section-block" aria-labelledby="glanceTitle">
+      <div class="section-head">
+        <h2 id="glanceTitle">Week at a glance</h2>
+        <p id="reviewSummary">—</p>
+      </div>
+      <div class="review-days" id="reviewDays"></div>
+    </section>
+
+    <div class="review-grid">
+      <section class="review-sheet" aria-label="Weekly reflection">
+        <div class="review-sheet__head">
+          <div>
+            <p class="label">Weekly reflection</p>
+            <p class="review-intro">Write it plainly. No one is grading.</p>
+          </div>
+          <p class="review-saved" id="reviewSaved" aria-live="polite"></p>
+        </div>
+
+        <div class="review-block">
+          <p class="label" id="ratingLabel">A word for the week</p>
+          <div class="rating-set" id="ratingSet" role="group" aria-labelledby="ratingLabel"></div>
+          <p class="rating-note" id="ratingNote" aria-live="polite">No word chosen yet.</p>
+        </div>
+
+        <div class="review-block">
+          <label class="label" for="reviewWins">What worked?</label>
+          <textarea class="review-text" id="reviewWins" rows="3" maxlength="1200" placeholder="The small things that held…"></textarea>
+        </div>
+
+        <div class="review-block">
+          <label class="label" for="reviewObstacle">What got in the way?</label>
+          <textarea class="review-text" id="reviewObstacle" rows="3" maxlength="1200" placeholder="Name it without turning it into a verdict…"></textarea>
+        </div>
+
+        <div class="review-block">
+          <label class="label" for="reviewChange">One change for next week</label>
+          <textarea class="review-text" id="reviewChange" rows="2" maxlength="240" placeholder="A single, kind adjustment…"></textarea>
+        </div>
+      </section>
+
+      <aside class="review-side" aria-label="Week numbers and past reviews">
+        <section class="section-block" aria-labelledby="numbersTitle">
+          <div class="section-head">
+            <h2 id="numbersTitle">By the numbers</h2>
+            <p id="reviewRate">—</p>
+          </div>
+          <dl class="review-stats">
+            <div class="review-stat">
+              <dt>Kept</dt>
+              <dd id="reviewKept">—</dd>
+            </div>
+            <div class="review-stat">
+              <dt>Perfect days</dt>
+              <dd id="reviewPerfect">—</dd>
+            </div>
+            <div class="review-stat">
+              <dt>Check-ins</dt>
+              <dd id="reviewCheckins">—</dd>
+            </div>
+            <div class="review-stat">
+              <dt>Vs. last week</dt>
+              <dd id="reviewDelta">—</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="section-block" aria-labelledby="ritualsTitle">
+          <div class="section-head">
+            <h2 id="ritualsTitle">By ritual</h2>
+            <p>Monday to Sunday</p>
+          </div>
+          <div class="review-rituals" id="reviewRituals"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="historyTitle">
+          <div class="section-head">
+            <h2 id="historyTitle">Previous reviews</h2>
+            <p id="reviewCount">—</p>
+          </div>
+          <div class="review-history" id="reviewHistory"></div>
+        </section>
+      </aside>
+    </div>
+
+    <p class="settings-note">Reviews are kept by week, Monday to Sunday, in this browser. The numbers include rituals that were scheduled at the time, even if they have since been archived.</p>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__note">A quiet record, kept in this browser. <button class="inline-link" type="button" data-open-settings>Settings</button></p>
+    <div class="footer__actions">
+      <a class="footer__link" href="journal.html">Open the journal →</a>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/core.js"></script>
+<script src="assets/review.js"></script>
+<script src="assets/ios.js"></script>
+</body>
+</html>
