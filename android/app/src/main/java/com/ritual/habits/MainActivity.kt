@@ -16,6 +16,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
@@ -90,10 +91,21 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         configureWindow()
 
+        val container = FrameLayout(this)
+        container.setBackgroundColor(Color.parseColor(PAPER))
+
         val view = WebView(this)
+        container.addView(
+            view,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+
         webView = view
-        setContentView(view)
-        configureWebView(view)
+        setContentView(container)
+        configureWebView(view, container)
         setupBackNavigation()
 
         if (savedInstanceState == null || view.restoreState(savedInstanceState) == null) {
@@ -127,7 +139,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private fun configureWebView(view: WebView) {
+    private fun configureWebView(view: WebView, container: FrameLayout) {
         view.setBackgroundColor(Color.parseColor(PAPER))
         view.overScrollMode = View.OVER_SCROLL_NEVER
         view.isVerticalScrollBarEnabled = false
@@ -212,7 +224,7 @@ class MainActivity : ComponentActivity() {
 
         view.addJavascriptInterface(WebAppBridge(), "RitualAndroid")
 
-        ViewCompat.setOnApplyWindowInsetsListener(view) { target, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(container) { target, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
@@ -220,7 +232,7 @@ class MainActivity : ComponentActivity() {
             target.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime))
             insets
         }
-        view.requestApplyInsets()
+        container.requestApplyInsets()
     }
 
     private fun setupBackNavigation() {

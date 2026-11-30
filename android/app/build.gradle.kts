@@ -11,11 +11,25 @@ android {
         applicationId = "com.ritual.habits"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
+    }
+
+    // Debug-only key so CI builds can update each other on a device.
+    signingConfigs {
+        create("ritualDebug") {
+            storeFile = file("keystore/ritual-debug.p12")
+            storePassword = "android"
+            keyAlias = "ritualdebug"
+            keyPassword = "android"
+            storeType = "PKCS12"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("ritualDebug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
