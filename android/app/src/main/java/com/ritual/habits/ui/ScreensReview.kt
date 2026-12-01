@@ -192,7 +192,7 @@ fun ReviewScreen(host: Host, topInset: Dp, bottomInset: Dp) {
                                     .width(5.dp)
                                     .height(36.dp)
                                     .clip(RoundedCornerShape(3.dp))
-                                    .background(FillStrong.copy(alpha = 0.3f)),
+                                    .background(FillStrong),
                                 contentAlignment = Alignment.BottomCenter
                             ) {
                                 if (!day.future && day.possible > 0) {

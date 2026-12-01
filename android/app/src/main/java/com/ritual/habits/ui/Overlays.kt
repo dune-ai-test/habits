@@ -147,7 +147,9 @@ fun HabitEditorSheet(
                 value = description,
                 onValueChange = { description = it },
                 placeholder = "The reason under the habit…",
-                maxLength = 160
+                minHeight = 64.dp,
+                maxLength = 160,
+                singleLine = false
             )
 
             Spacer(Modifier.height(18.dp))
@@ -223,7 +225,7 @@ private fun DayToggles(days: Set<Int>, onToggle: (Int) -> Unit) {
                     .weight(1f)
                     .aspectRatio(1f)
                     .clip(CircleShape)
-                    .background(if (on) Ink else Fill.copy(alpha = 0.5f))
+                    .background(if (on) Ink else Fill)
                     .border(0.8.dp, if (on) Color.Transparent else Sep, CircleShape)
                     .toggleable(
                         value = on,
@@ -477,7 +479,7 @@ private fun SheetCloseButton(onDismiss: () -> Unit) {
             .padding(top = 2.dp)
             .size(34.dp)
             .clip(CircleShape)
-            .background(FillStrong.copy(alpha = 0.55f))
+            .background(FillStrong)
             .clickable(onClick = onDismiss),
         contentAlignment = Alignment.Center
     ) {

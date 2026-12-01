@@ -91,6 +91,8 @@ fun GlassPanel(
     modifier: Modifier = Modifier,
     shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
     tint: Color = Color.White,
+    tintAlphaTop: Float = 0.82f,
+    tintAlphaBottom: Float = 0.56f,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable BoxScope.() -> Unit
 ) {
@@ -105,7 +107,7 @@ fun GlassPanel(
             .clip(shape)
             .background(
                 Brush.verticalGradient(
-                    listOf(tint.copy(alpha = 0.82f), tint.copy(alpha = 0.56f))
+                    listOf(tint.copy(alpha = tintAlphaTop), tint.copy(alpha = tintAlphaBottom))
                 )
             )
             .border(
@@ -226,7 +228,7 @@ fun SecondaryButton(
         modifier = modifier
             .height(50.dp)
             .clip(RoundedCornerShape(15.dp))
-            .background(FillStrong.copy(alpha = 0.55f))
+            .background(FillStrong)
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -245,7 +247,7 @@ fun SmallButton(
     icon: ImageVector? = null
 ) {
     val bg = when (tone) {
-        ChipTone.Neutral -> FillStrong.copy(alpha = 0.55f)
+        ChipTone.Neutral -> FillStrong
         ChipTone.Accent -> AccentSoft
         ChipTone.Danger -> Danger.copy(alpha = 0.10f)
     }
@@ -444,7 +446,7 @@ fun DayDots(days: List<Int>, size: Dp = 20.dp) {
                 Modifier
                     .size(size)
                     .clip(CircleShape)
-                    .background(if (on) AccentSoft else FillStrong.copy(alpha = 0.35f)),
+                    .background(if (on) AccentSoft else FillStrong),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -619,7 +621,7 @@ fun ProgressBar(
             .fillMaxWidth()
             .height(height)
             .clip(CircleShape)
-            .background(FillStrong.copy(alpha = 0.45f))
+            .background(FillStrong)
     ) {
         Box(
             Modifier
@@ -740,7 +742,7 @@ fun WeekBars(
                         .fillMaxWidth()
                         .height(64.dp)
                         .clip(RoundedCornerShape(5.dp))
-                        .background(FillStrong.copy(alpha = 0.25f)),
+                        .background(FillStrong),
                     contentAlignment = Alignment.BottomCenter
                 ) {
                     if (!day.future) {
@@ -857,7 +859,7 @@ fun RatingChip(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(13.dp))
-            .background(if (selected) Accent else Fill.copy(alpha = 0.5f))
+            .background(if (selected) Accent else Fill)
             .border(0.8.dp, if (selected) Color.Transparent else Sep, RoundedCornerShape(13.dp))
             .clickable(onClick = onClick)
             .padding(vertical = 11.dp),
@@ -922,8 +924,8 @@ fun RitualTextField(
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = minHeight)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Fill.copy(alpha = 0.55f))
-                    .border(0.8.dp, Sep.copy(alpha = 0.6f), RoundedCornerShape(14.dp))
+                    .background(FillStrong)
+                    .border(0.8.dp, Sep, RoundedCornerShape(14.dp))
                     .padding(horizontal = 14.dp, vertical = 13.dp)
             ) {
                 if (value.isEmpty()) {
@@ -954,6 +956,8 @@ fun PillTabBar(
     GlassPanel(
         modifier = modifier.fillMaxWidth().height(66.dp),
         shape = CircleShape,
+        tintAlphaTop = 0.97f,
+        tintAlphaBottom = 0.90f,
         contentPadding = PaddingValues(7.dp)
     ) {
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {

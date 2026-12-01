@@ -376,8 +376,8 @@ fun RitualApp() {
                     drawRect(
                         Brush.verticalGradient(
                             listOf(
-                                Color(0xFFF8F6F3).copy(alpha = 0.97f),
-                                Paper.copy(alpha = 0.87f)
+                                Color(0xFFF9F7F4),
+                                Paper.copy(alpha = 0.97f)
                             )
                         )
                     )

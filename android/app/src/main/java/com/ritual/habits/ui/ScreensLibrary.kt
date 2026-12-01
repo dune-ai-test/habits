@@ -182,7 +182,7 @@ private fun LibraryCard(
                 .fillMaxWidth()
                 .height(34.dp)
                 .clip(CircleShape)
-                .background(if (existing) FillStrong.copy(alpha = 0.35f) else Ink)
+                .background(if (existing) FillStrong else Ink)
                 .then(
                     if (existing) Modifier else Modifier.clickable(onClick = onAdd)
                 ),
