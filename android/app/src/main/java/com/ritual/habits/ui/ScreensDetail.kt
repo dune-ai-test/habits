@@ -180,8 +180,16 @@ fun HabitDetailScreen(host: Host, habitId: String, topInset: Dp, bottomInset: Dp
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DayDots(habit.days)
-                    Spacer(Modifier.weight(1f))
-                    Text(daysLabel(habit), fontSize = 12.sp, color = Muted)
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        daysLabel(habit),
+                        modifier = Modifier.weight(1f),
+                        fontSize = 12.sp,
+                        color = Muted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.End
+                    )
                 }
                 Spacer(Modifier.height(12.dp))
                 Text(
@@ -310,8 +318,16 @@ private fun TodayCard(
     RitualCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Eyebrow("Today")
-            Spacer(Modifier.weight(1f))
-            Text(daysLabel(habit), fontSize = 11.sp, color = Muted)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                daysLabel(habit),
+                modifier = Modifier.weight(1f),
+                fontSize = 11.sp,
+                color = Muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.End
+            )
         }
         Spacer(Modifier.height(12.dp))
 

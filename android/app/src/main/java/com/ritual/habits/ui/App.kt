@@ -377,7 +377,7 @@ fun RitualApp() {
                         Brush.verticalGradient(
                             listOf(
                                 Color(0xFFF9F7F4),
-                                Paper.copy(alpha = 0.97f)
+                                Color(0xFFF2F2F7)
                             )
                         )
                     )

@@ -321,11 +321,28 @@ fun weekdayPattern(habit: Habit, now: LocalDate, weeks: Int = 12): List<WeekdayR
 }
 
 fun daysLabel(habit: Habit): String {
-    val days = habit.days
+    val days = habit.days.toSet()
+    if (days.isEmpty()) return "No days"
     if (days.size == 7) return "Every day"
     if (days.size == 5 && days.all { it in 1..5 }) return "Weekdays"
     if (days.size == 2 && days.contains(0) && days.contains(6)) return "Weekends"
-    return DOW_ORDER.filter { days.contains(it) }.joinToString(" · ") { DAY_SHORT[it] }
+    val ordered = DOW_ORDER.filter { days.contains(it) }
+    val parts = ArrayList<String>(ordered.size)
+    var start = 0
+    while (start < ordered.size) {
+        var end = start
+        while (
+            end + 1 < ordered.size &&
+            DOW_ORDER.indexOf(ordered[end + 1]) == DOW_ORDER.indexOf(ordered[end]) + 1
+        ) end++
+        parts += if (end - start >= 2) {
+            DAY_SHORT[ordered[start]] + "–" + DAY_SHORT[ordered[end]]
+        } else {
+            ordered.subList(start, end + 1).joinToString(" · ") { DAY_SHORT[it] }
+        }
+        start = end + 1
+    }
+    return parts.joinToString(" · ")
 }
 
 fun daysAria(habit: Habit): String {

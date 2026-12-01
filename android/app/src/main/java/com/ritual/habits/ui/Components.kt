@@ -512,14 +512,18 @@ fun HabitCard(
         Spacer(Modifier.height(14.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             DayDots(habit.days)
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.width(12.dp))
             Text(
                 buildString {
                     append(daysLabel(habit))
                     if (streak > 0) append(" · ${streak}d")
                 },
+                modifier = Modifier.weight(1f),
                 fontSize = 12.sp,
-                color = Muted
+                color = Muted,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = androidx.compose.ui.text.style.TextAlign.End
             )
         }
 
@@ -956,8 +960,8 @@ fun PillTabBar(
     GlassPanel(
         modifier = modifier.fillMaxWidth().height(66.dp),
         shape = CircleShape,
-        tintAlphaTop = 0.97f,
-        tintAlphaBottom = 0.90f,
+        tintAlphaTop = 0.99f,
+        tintAlphaBottom = 0.97f,
         contentPadding = PaddingValues(7.dp)
     ) {
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
