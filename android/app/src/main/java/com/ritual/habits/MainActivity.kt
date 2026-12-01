@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val APP_HOST = "appassets.androidplatform.net"
         private const val START_URL = "https://appassets.androidplatform.net/assets/web/index.html"
-        private const val PAPER = "#F7F4ED"
+        private const val PAPER = "#F2F2F7"
     }
 
     private var webView: WebView? = null

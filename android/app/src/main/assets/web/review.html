@@ -5,29 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Review — Ritual</title>
 <meta name="description" content="A weekly review for your rituals: the week at a glance, a short reflection, and one change to carry forward.">
-<meta name="theme-color" content="#F7F4ED">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F7F4ED'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F2F2F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2F2F7'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23C7451F' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/pages.css">
 <link rel="stylesheet" href="assets/review.css">
-<link rel="stylesheet" href="assets/ios.css">
+<link rel="stylesheet" href="assets/app.css">
 </head>
 <body data-page="review">
 <a class="skip-link" href="#main">Skip to weekly review</a>
-<div class="grain" aria-hidden="true"></div>
+<header class="app-nav" data-app-nav>
+  <div class="app-nav__bar">
+    <span aria-hidden="true"></span>
+    <span class="app-nav__title">Review</span>
+    <button class="app-nav__btn" type="button" data-open-settings aria-label="Settings"></button>
+  </div>
+</header>
 
 <div class="page shell">
-  <header class="masthead">
-    <a class="wordmark" href="index.html">Ritual<span class="wordmark__dot" aria-hidden="true">.</span></a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Today</a>
-      <a href="habits.html">Habits</a>
-      <a href="insights.html">Insights</a>
-      <a href="journal.html">Journal</a>
-      <a href="review.html" aria-current="page">Review</a>
-    </nav>
-    <p class="masthead__meta" id="clock">—</p>
-  </header>
 
   <main class="page-main review-main" id="main">
     <header class="page-head">
@@ -144,6 +139,6 @@
 
 <script src="assets/core.js"></script>
 <script src="assets/review.js"></script>
-<script src="assets/ios.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
