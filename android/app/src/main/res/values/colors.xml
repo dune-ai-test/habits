@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="paper">#F7F4ED</color>
-    <color name="ink">#191813</color>
+    <color name="paper">#F2F2F7</color>
+    <color name="ink">#1C1C1E</color>
     <color name="accent">#C7451F</color>
-    <color name="rule">#DCD5C6</color>
-    <color name="launcher_background">#F7F4ED</color>
+    <color name="rule">#E5E5EA</color>
+    <color name="launcher_background">#F2F2F7</color>
 </resources>
